@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import csv
+import io
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
@@ -171,6 +173,27 @@ def dataframe_rows(students: list[dict[str, Any]]) -> list[dict[str, Any]]:
     ]
 
 
+def students_csv(students: list[dict[str, Any]]) -> bytes:
+    output = io.StringIO(newline="")
+    writer = csv.writer(output)
+    writer.writerow(
+        ["Roll Number", "Student Name", "Department", "Semester", "CGPA", "Attendance (%)", "Email"]
+    )
+    writer.writerows(
+        [
+            student["roll_number"],
+            student["full_name"],
+            student["department"],
+            student["semester"],
+            student["cgpa"],
+            student["attendance"],
+            student["email"] or "",
+        ]
+        for student in students
+    )
+    return output.getvalue().encode("utf-8-sig")
+
+
 def render_student_fields(
     initial: dict[str, Any] | None = None,
     key_prefix: str = "student",
@@ -297,6 +320,13 @@ def view_records_page(students: list[dict[str, Any]]) -> None:
     st.caption(f"{len(filtered)} record{'s' if len(filtered) != 1 else ''}")
     if filtered:
         st.dataframe(dataframe_rows(filtered), use_container_width=True, hide_index=True)
+        st.download_button(
+            "Download filtered records as CSV",
+            data=students_csv(filtered),
+            file_name="student_records.csv",
+            mime="text/csv",
+            use_container_width=True,
+        )
     else:
         st.info("No matching student records found.")
 

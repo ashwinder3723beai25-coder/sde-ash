@@ -11,6 +11,6 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The sidebar provides Dashboard, Add Student, View / Search Records, Update Student, and Delete Student pages. The dashboard shows student count, average CGPA, average attendance, department count, and recent student records.
+The sidebar provides Dashboard, Add Student, View / Search Records, Update Student, and Delete Student pages. The dashboard shows student count, average CGPA, average attendance, department count, and recent student records. View / Search Records lets you download the currently filtered results as a CSV file.
 
 Student details are stored in `students.db` next to `app.py`. Back up that file to preserve the local records. It is ignored by Git so student data is not committed accidentally.
