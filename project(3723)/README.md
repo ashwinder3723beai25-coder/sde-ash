@@ -2,7 +2,7 @@
 
 A Streamlit student records app backed by a local SQLite database. The first run creates `students.db` beside `app.py`; no database server, Supabase project, API key, or connection URL is needed.
 
-## Run locally
+## Run locally.
 
 ```powershell
 python -m venv .venv
